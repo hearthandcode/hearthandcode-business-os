@@ -1,0 +1,15 @@
+---
+schema: hcc.bos.docs-sources.v1
+version: 1
+# Example docs-sources map — copy to bos/docs-sources.yaml and edit.
+# `include` is a list of globs (relative to the source's path); text files are
+# chunked and embedded into the LanceDB index (tools/docs_index.py).
+root: ~/devel/bos
+sources:
+  - namespace: starter
+    repo: starter
+    path: starter
+    include:
+      - README.md
+      - docs/*.md
+      - bos/*.yaml

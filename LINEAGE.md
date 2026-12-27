@@ -25,20 +25,24 @@ scrubbed record of that: the shape and the numbers, never the private content.
 
 ## The export
 
-- files: 34
-- export digest: `1b9abc7cdb99f1e5f9996a101503c249182a13f3c6661b6d74c262debca46263`
+- files: 42
+- export digest: `c93efe6bb5f5f5915c3a6fe9cb1ed93471e761c2b555e417ff50176c479947bc`
 - per-file digests: `LINEAGE.sha256`
 
 | file | bytes | sha256 (16) |
 |---|---|---|
+| `INSTALL.md` | 5923 | 4b95e473d333ec8c |
 | `LICENSE` | 11357 | c71d239df91726fc |
 | `LICENSE-CC-BY-4.0` | 18657 | 9ba9550ad48438d0 |
 | `LICENSING.md` | 781 | 291ca325b73f9865 |
-| `README.md` | 2535 | 848b3404bb16291d |
+| `QUICKSTART.md` | 863 | 6edbc227242d56cb |
+| `README.md` | 2721 | 6b2db8cd8f661890 |
 | `bos/FEATURES.yaml` | 9682 | 017e3b52f0f9fbf7 |
 | `bos/IMPLEMENTATION-PLAN.yaml` | 9383 | daff64c072c2fd9c |
 | `bos/config.example.yaml` | 884 | 2931a1e0411dc05a |
+| `bos/docs-sources.example.yaml` | 420 | 127ff30b98fb8d56 |
 | `bos/migrations/0001-bos.sql` | 13047 | 3b4c992fc783469c |
+| `bos/sources.example.yaml` | 564 | 565be4811ee44426 |
 | `design/AGENT-API.md` | 5929 | e05393159affed7a |
 | `design/BOS-v1.md` | 11876 | 9cd84f4c0f302ca1 |
 | `design/DESIGN-SYSTEM.md` | 4135 | 9c433c3c7d4774b2 |
@@ -48,6 +52,9 @@ scrubbed record of that: the shape and the numbers, never the private content.
 | `design/OPEN-SOURCE.md` | 1381 | a08db738c18d4027 |
 | `design/POSTGRES-CMS.md` | 7765 | 9757e6ed5e425188 |
 | `design/README.md` | 1578 | 599770fe07b7111b |
+| `examples/starter/README.md` | 396 | 12e2fa8ee6665883 |
+| `examples/starter/bos/module.yaml` | 366 | 8e2fd76271041aad |
+| `examples/starter/docs/hello.md` | 388 | dda6ba6d86fdcf4e |
 | `surface/README.md` | 1783 | f027c4c54473a4fe |
 | `surface/build.sh` | 619 | 61da4a00f0de15f0 |
 | `surface/bun.lock` | 758 | b84ce5d49ad02a55 |
@@ -61,7 +68,8 @@ scrubbed record of that: the shape and the numbers, never the private content.
 | `tools/bos_api.py` | 14466 | c9baf5f4467072e4 |
 | `tools/bos_config.py` | 4133 | 10e130a5ecb2c257 |
 | `tools/bos_db.py` | 2239 | a7c83d4604dc34dd |
-| `tools/bos_sync.py` | 47816 | e663f663bb372d1e |
+| `tools/bos_serve.py` | 4196 | cd9416360ab370df |
+| `tools/bos_sync.py` | 48418 | 58b7eaedc55f7f19 |
 | `tools/docs_api.py` | 9286 | 4d27bf65d5148989 |
 | `tools/docs_index.py` | 23879 | ea76a3f0f5df6404 |
 | `tools/features.py` | 10648 | 0e681ce565502082 |

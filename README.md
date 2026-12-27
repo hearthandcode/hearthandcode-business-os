@@ -32,6 +32,11 @@ the registry is rebuilt from them in seconds. The two syncs (`bos_sync.py` for
 the registry, `docs_index.py` for the docs index) are idempotent and checkable
 (`--check` exits 1 on drift).
 
+## Getting started
+
+**`INSTALL.md`** is the runbook (config → Postgres → first source → `/api/v1` →
+optional docs index + surface); **`QUICKSTART.md`** is the five-minute path.
+
 ## Getting oriented
 
 1. `design/BOS-v1.md` — what the BOS is and the four planes (canon · registry · surface · agents).

@@ -1,0 +1,16 @@
+---
+schema: hcc.bos.sources.v1
+version: 1
+# Example source map — copy to bos/sources.yaml and edit.
+#
+# `root` is the directory your source repositories live under; every `path` is
+# relative to it (or "." for this repository itself). `derive: manifest` reads
+# the modules from the source's bos/module.yaml (or bos/modules.yaml).
+# Other derive kinds (corpus, business, harness, caw, sacred, ops) exist for
+# the author's estate and are not needed here.
+root: ~/devel/bos
+sources:
+  - namespace: starter
+    repo: starter
+    path: starter
+    derive: manifest

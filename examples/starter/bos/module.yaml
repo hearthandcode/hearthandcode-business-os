@@ -1,0 +1,15 @@
+---
+schema: hcc.bos.module.v1
+version: 1
+id: starter/hello
+kind: project
+title: Hello — the starter project
+status: active
+summary: >-
+  A one-module starter source: the smallest thing bos_sync.py can register.
+  Copy this directory to your own sources root and edit it.
+repo: starter
+path: .
+canonical_ref: README.md
+tags: [starter, example]
+data_class: internal

@@ -436,8 +436,21 @@ def derive_business(base: Path, src: dict) -> dict:
     return out
 
 
+def derive_manifest(base: Path, src: dict) -> dict:
+    """A generic source: the modules are whatever its bos/module.yaml (or modules.yaml) declares."""
+    out = new_bucket(src["namespace"])
+    files = []
+    for f in ("module.yaml", "modules.yaml"):
+        p = base / "bos" / f
+        if p.exists():
+            files.append((f"bos/{f}", p))
+    out["digest"] = digest_map(files) if files else canon_hash({"source": src["namespace"]})
+    return out
+
+
 DERIVERS = {"corpus": derive_corpus, "business": derive_business, "harness": derive_harness,
-            "caw": derive_caw, "sacred": derive_sacred, "ops": derive_ops}
+            "caw": derive_caw, "sacred": derive_sacred, "ops": derive_ops,
+            "manifest": derive_manifest}
 
 
 # ── manifests: bos/module.yaml, bos/modules.yaml ─────────────────────────────
@@ -897,7 +910,12 @@ def cmd_check(sources: list[dict], args) -> tuple[int, dict]:
             continue
         same_digest = st["digest"] == b["digest"]
         same_counts = st["counts"] == fresh
-        state = "fresh" if (same_digest and same_counts) else ("stale" if not same_digest else "counts-differ")
+        if not st.get("ok", True):
+            state = "errors"
+        elif same_digest and same_counts:
+            state = "fresh"
+        else:
+            state = "stale" if not same_digest else "counts-differ"
         if state != "fresh":
             stale += 1
         out[name] = {"state": state, "digest": b["digest"][:12], "fresh": fresh, "stored": st["counts"]}
