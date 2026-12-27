@@ -25,13 +25,16 @@ scrubbed record of that: the shape and the numbers, never the private content.
 
 ## The export
 
-- files: 31
-- export digest: `a83cbee1312b05a17ace02148de51fbf98408d5e99bf11edddfd3bc4f343f061`
+- files: 34
+- export digest: `1b9abc7cdb99f1e5f9996a101503c249182a13f3c6661b6d74c262debca46263`
 - per-file digests: `LINEAGE.sha256`
 
 | file | bytes | sha256 (16) |
 |---|---|---|
-| `README.md` | 2517 | 68843d0f7373592a |
+| `LICENSE` | 11357 | c71d239df91726fc |
+| `LICENSE-CC-BY-4.0` | 18657 | 9ba9550ad48438d0 |
+| `LICENSING.md` | 781 | 291ca325b73f9865 |
+| `README.md` | 2535 | 848b3404bb16291d |
 | `bos/FEATURES.yaml` | 9682 | 017e3b52f0f9fbf7 |
 | `bos/IMPLEMENTATION-PLAN.yaml` | 9383 | daff64c072c2fd9c |
 | `bos/config.example.yaml` | 884 | 2931a1e0411dc05a |

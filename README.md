@@ -43,5 +43,7 @@ the registry, `docs_index.py` for the docs index) are idempotent and checkable
 ## Status and licence
 
 Early: the kernel and the design are here; the install/quickstart and a starter
-instance are the next slice. **Licence: to be chosen** (proposal: Apache-2.0
-for code, CC-BY-4.0 for the prose) — see `design/OPEN-SOURCE.md`.
+instance are the next slice.
+
+**Licence:** code is **Apache-2.0** (`LICENSE`); the written material is
+**CC-BY-4.0** (`LICENSE-CC-BY-4.0`) — see `LICENSING.md`.
