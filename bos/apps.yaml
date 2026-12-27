@@ -1,0 +1,132 @@
+---
+schema: hcc.bos.apps.v1
+version: 1
+artifact_class: source
+status: candidate
+review_status: owner-review-required
+verified: false
+non_self_authorizing: true
+canonical_writeback: false
+epistemic_class: proposal
+updated: '2026-12-27'
+description: >
+  The app registry of the Business Operating System: the applications and
+  integrations the OS shell shows. Each entry is an icon, a state, the verbs
+  (tools) its API exposes, and the context block its assistant receives.
+  Read by GET /api/v1/apps; the shell renders the icons from here.
+kinds: [builtin, app, integration]
+statuses: [active, planned, proposed, paused]
+apps:
+  - id: launcher
+    title: Launcher
+    icon: "⊞"
+    kind: builtin
+    status: active
+    summary: Apps and modules as icons — open a window.
+    route: /api/v1/modules
+    tools: []
+  - id: modules
+    title: Modules
+    icon: "▦"
+    kind: builtin
+    status: active
+    summary: The registry tree — every module across the sources.
+    route: /api/v1/modules
+    tools: [modules_list, module_get]
+  - id: docs
+    title: Docs
+    icon: "▤"
+    kind: builtin
+    status: active
+    summary: The documentation index — browse and semantic search over the project docs.
+    route: /api/v1/docs
+    tools: [docs_search, docs_get]
+  - id: embeddings
+    title: Embeddings
+    icon: "◈"
+    kind: builtin
+    status: active
+    summary: The LanceDB index state — freshness, per-source counts, reindex.
+    route: /api/v1/docs/state
+    tools: [docs_state, docs_check, docs_reindex]
+
+  - id: money
+    title: Money & Expense Tracker
+    icon: "¤"
+    kind: app
+    status: planned
+    summary: The business ledger — income and expense transactions, the budget ceilings, the hours guard.
+    route: /api/v1/money
+    tools: [tx_list, tx_add]
+    context: >-
+      You are the assistant inside the Money & Expense Tracker. You can read the
+      transactions and record one (date, direction, amount, category, project,
+      counterparty, note). When the owner describes a spend or income, confirm
+      the fields you inferred, then call tx_add; never invent an amount.
+      Recognition examples: "I subscribed to a month of Minimax at $200 for my
+      agentic workflows" -> tx_add(direction=expense, amount=200, category=
+      subscriptions, project=...).
+    refs: [books/TRANSACTIONS.jsonl, books/BUDGET.yaml]
+  - id: projects
+    title: Project Manager
+    icon: "▣"
+    kind: app
+    status: planned
+    summary: The project registry — projects, stages, next actions, per-project logs.
+    route: /api/v1/projects
+    tools: [projects_list, project_get, project_update, project_log]
+    context: >-
+      You are the assistant inside the Project Manager. You can list projects,
+      show one, update its status/stage/next_action and append a log line.
+      Never change a project status without saying what you are about to change.
+    refs: [projects/REGISTRY.yaml]
+  - id: kanban
+    title: Kanban Board
+    icon: "▥"
+    kind: app
+    status: planned
+    summary: Work items as cards in columns — drag between statuses (todo / doing / blocked / done).
+    route: /api/v1/work
+    tools: [board_list, card_add, card_move]
+    context: >-
+      You are the assistant inside the Kanban Board. You can read the board, add
+      a card and move a card between columns; every move is an event.
+  - id: contacts
+    title: Contact Ledger
+    icon: "◉"
+    kind: app
+    status: planned
+    summary: People and organisations — the contact ledger (who, how to reach them, where we spoke).
+    route: /api/v1/contacts
+    tools: [contact_list, contact_add, contact_update]
+    context: >-
+      You are the assistant inside the Contact Ledger. You can list, add and
+      update contacts; never store a credential or a private note that the owner
+      did not dictate.
+  - id: gmail
+    title: Gmail
+    icon: "✉"
+    kind: integration
+    status: planned
+    summary: An integration app over the Gmail API — search and read mail, draft and send.
+    route: /api/v1/integrations/gmail
+    tools: [gmail_search, gmail_get, gmail_draft]
+    context: >-
+      You are the assistant inside the Gmail app. Reads and drafts are safe
+      actions; sending is an external effect and needs the owner's explicit
+      acceptance. Never paste message bodies into logs.
+    auth: oauth2
+    scopes: [gmail.readonly, gmail.compose]
+  - id: notion
+    title: Notion
+    icon: "❏"
+    kind: integration
+    status: planned
+    summary: An integration app over the Notion API — search and read pages and databases, create and update.
+    route: /api/v1/integrations/notion
+    tools: [notion_search, notion_get, notion_create, notion_update]
+    context: >-
+      You are the assistant inside the Notion app. Reads are safe; create and
+      update are writes to an external workspace and need the owner's acceptance.
+    auth: oauth2
+    scopes: []

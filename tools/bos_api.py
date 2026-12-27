@@ -26,9 +26,14 @@ The design is design/AGENT-API.md — the actor header and the capability split
 
 from __future__ import annotations
 
+from pathlib import Path
 from urllib.parse import unquote
 
+import yaml
+
 from bos_db import json_query, lit
+
+APPS_FILE = Path(__file__).resolve().parent.parent / "bos" / "apps.yaml"
 
 LIMIT_MAX = 1000
 
@@ -313,6 +318,45 @@ SELECT json_build_object(
     return _ok(r or {"q": q})
 
 
+def _load_apps() -> list:
+    try:
+        doc = yaml.safe_load(APPS_FILE.read_text()) or {}
+    except FileNotFoundError:
+        return []
+    return doc.get("apps") or []
+
+
+def apps():
+    """The app registry (bos/apps.yaml) — the icons the OS shell shows."""
+    rows = _load_apps()
+    out = [{k: a.get(k) for k in ("id", "title", "icon", "kind", "status", "summary",
+                                   "route", "tools", "auth")} for a in rows]
+    return 200, {"ok": True, "count": len(out), "apps": out}
+
+
+def app(app_id: str):
+    app_id = unquote(app_id)
+    for a in _load_apps():
+        if a.get("id") == app_id:
+            return 200, {"ok": True, "app": a}
+    return 404, {"ok": False, "error": f"no app {app_id!r}"}
+
+
+def app_context(app_id: str):
+    """The system-context block for the app's assistant: the description, the
+    verbs (tools) and the state summary — the API boundary as a context message."""
+    code, obj = app(app_id)
+    if code != 200:
+        return code, obj
+    a = obj["app"]
+    ctx = {
+        "app": a.get("id"), "title": a.get("title"), "kind": a.get("kind"),
+        "status": a.get("status"), "context": a.get("context") or a.get("summary") or "",
+        "tools": a.get("tools") or [], "route": a.get("route"),
+    }
+    return 200, {"ok": True, **ctx}
+
+
 def freshness():
     rows = json_query("""
 SELECT coalesce(json_agg(json_build_object(
@@ -357,6 +401,12 @@ def get(path: str, qs: dict):
             return search(_one(qs, "q"), _one(qs, "limit"))
         if p == "/freshness":
             return freshness()
+        if p == "/apps":
+            return apps()
+        if p.startswith("/apps/") and p.endswith("/context"):
+            return app_context(p[len("/apps/"):-len("/context")])
+        if p.startswith("/apps/"):
+            return app(p[len("/apps/"):])
         if p == "/docs" or p.startswith("/docs/"):
             import docs_api
             return docs_api.get(p, qs)

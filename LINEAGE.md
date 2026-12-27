@@ -25,8 +25,8 @@ scrubbed record of that: the shape and the numbers, never the private content.
 
 ## The export
 
-- files: 45
-- export digest: `b16640cb8dee143764993eaa0fcfa7693e7d7338069ab08596e0e96340ffe649`
+- files: 47
+- export digest: `a40326a8814068f2fb41bd14c16cb704c9603fcafaed7e758ebd5cedffc1def0`
 - per-file digests: `LINEAGE.sha256`
 
 | file | bytes | sha256 (16) |
@@ -39,11 +39,13 @@ scrubbed record of that: the shape and the numbers, never the private content.
 | `README.md` | 2721 | 6b2db8cd8f661890 |
 | `bos/FEATURES.yaml` | 9682 | 017e3b52f0f9fbf7 |
 | `bos/IMPLEMENTATION-PLAN.yaml` | 9383 | daff64c072c2fd9c |
+| `bos/apps.yaml` | 4902 | 989ab6f683e64ad6 |
 | `bos/config.example.yaml` | 884 | 2931a1e0411dc05a |
 | `bos/docs-sources.example.yaml` | 420 | 127ff30b98fb8d56 |
 | `bos/migrations/0001-bos.sql` | 13047 | 3b4c992fc783469c |
 | `bos/sources.example.yaml` | 564 | 565be4811ee44426 |
 | `design/AGENT-API.md` | 5929 | e05393159affed7a |
+| `design/APPS-AND-INTEGRATIONS.md` | 5574 | 53c75c68cbc47757 |
 | `design/BOS-v1.md` | 11876 | 9cd84f4c0f302ca1 |
 | `design/DESIGN-SYSTEM.md` | 4135 | 9c433c3c7d4774b2 |
 | `design/DOCS-EMBEDDING.md` | 8475 | de4b075ccb7fc048 |
@@ -51,7 +53,7 @@ scrubbed record of that: the shape and the numbers, never the private content.
 | `design/MODULE-CONTRACT.md` | 5379 | b57d90614afc7d16 |
 | `design/OPEN-SOURCE.md` | 1381 | a08db738c18d4027 |
 | `design/POSTGRES-CMS.md` | 7765 | 9757e6ed5e425188 |
-| `design/README.md` | 1673 | cc14974c55de83c6 |
+| `design/README.md` | 1786 | 8f12cf97fa3294a1 |
 | `examples/starter/README.md` | 396 | 12e2fa8ee6665883 |
 | `examples/starter/bos/module.yaml` | 366 | 8e2fd76271041aad |
 | `examples/starter/docs/hello.md` | 388 | dda6ba6d86fdcf4e |
@@ -65,10 +67,10 @@ scrubbed record of that: the shape and the numbers, never the private content.
 | `surface/src/api.js` | 895 | 9a09ee1bc7134a12 |
 | `surface/src/main.jsx` | 184 | bc24bd3f74f4d144 |
 | `surface/src/os.css` | 2641 | e924c7c4b838cbbe |
-| `surface/src/os.jsx` | 5777 | 875ace5dd438e7cc |
+| `surface/src/os.jsx` | 6898 | 721234a42ae5fd54 |
 | `surface/src/styles.css` | 5158 | 8a62b7b73fe2ab4f |
 | `surface/src/tokens.css` | 837 | acf34d0dec5dc592 |
-| `tools/bos_api.py` | 14466 | c9baf5f4467072e4 |
+| `tools/bos_api.py` | 16143 | f78567093a0df289 |
 | `tools/bos_config.py` | 4133 | 10e130a5ecb2c257 |
 | `tools/bos_db.py` | 2239 | a7c83d4604dc34dd |
 | `tools/bos_serve.py` | 5500 | e98064e7ca759622 |

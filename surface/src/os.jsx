@@ -7,7 +7,8 @@ import './tokens.css';
 import './styles.css';
 import './os.css';
 
-const APPS = [
+// fallback only — the real app list comes from GET /api/v1/apps (bos/apps.yaml)
+const FALLBACK_APPS = [
   { id: 'launcher', title: 'Launcher', icon: '⊞' },
   { id: 'modules', title: 'Modules', icon: '▦' },
   { id: 'docs', title: 'Docs', icon: '▤' },
@@ -41,6 +42,22 @@ function Launcher({ onOpen }) {
   );
 }
 
+function AppPlaceholder({ app }) {
+  if (!app) return <div className="muted small">unknown app</div>;
+  return (
+    <div className="stack">
+      <div className="small">{app.summary || 'A planned app.'}</div>
+      <div className="small muted">
+        status: <b>{app.status || 'planned'}</b>{app.kind ? ` · ${app.kind}` : ''}{app.route ? ` · ${app.route}` : ''}
+      </div>
+      {app.tools && app.tools.length ? (
+        <div className="small muted">tools: <span className="mono">{app.tools.join(' · ')}</span></div>
+      ) : null}
+      <div className="muted small">This app is not built yet — its API and assistant arrive in a later slice.</div>
+    </div>
+  );
+}
+
 function ModuleWindow({ id }) {
   const [detail, setDetail] = useState(null);
   const [err, setErr] = useState(null);
@@ -57,8 +74,13 @@ function ModuleWindow({ id }) {
 
 function OsShell() {
   const [wins, setWins] = useState([]);
+  const [apps, setApps] = useState(null);
   const zc = useRef(1);
   const nextZ = () => ++zc.current;
+  useEffect(() => {
+    getJSON('/api/v1/apps').then((r) => setApps(r.apps || [])).catch(() => setApps([]));
+  }, []);
+  const appList = apps && apps.length ? apps : FALLBACK_APPS;
 
   const openWindow = useCallback((w) => {
     setWins((ws) => {
@@ -80,7 +102,7 @@ function OsShell() {
     <div className="os">
       <header className="os-bar">
         <span className="os-brand">◈ Hearth &amp; Code OS</span>
-        {APPS.map((a) => (
+        {appList.map((a) => (
           <button key={a.id} className="os-appbtn" onClick={() => openApp(a)} title={a.title}>
             <span className="os-ico">{a.icon}</span>{a.title}
           </button>
@@ -112,6 +134,7 @@ function OsShell() {
                     : w.app === 'modules' ? <Modules />
                     : w.app === 'docs' ? <Docs />
                     : w.app === 'embeddings' ? <Embeddings />
+                    : w.app ? <AppPlaceholder app={appList.find((a) => a.id === w.app) || { id: w.app, title: w.title }} />
                     : w.moduleId ? <ModuleWindow id={w.moduleId} />
                     : null}
                 </div>
