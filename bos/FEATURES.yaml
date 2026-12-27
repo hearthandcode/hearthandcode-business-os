@@ -29,6 +29,9 @@ phases:
 - P3b
 - P4
 - P5
+- OS
+- A1
+- A2
 - backlog
 features:
 - id: FEAT-001
