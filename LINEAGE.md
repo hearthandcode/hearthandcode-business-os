@@ -26,7 +26,7 @@ scrubbed record of that: the shape and the numbers, never the private content.
 ## The export
 
 - files: 31
-- export digest: `e9a904c3c2e63e6608216522e9e2ad4c9f25ae65c7da074f48835c9f75dc2ff7`
+- export digest: `a83cbee1312b05a17ace02148de51fbf98408d5e99bf11edddfd3bc4f343f061`
 - per-file digests: `LINEAGE.sha256`
 
 | file | bytes | sha256 (16) |
@@ -44,7 +44,7 @@ scrubbed record of that: the shape and the numbers, never the private content.
 | `design/MODULE-CONTRACT.md` | 5379 | b57d90614afc7d16 |
 | `design/OPEN-SOURCE.md` | 1381 | a08db738c18d4027 |
 | `design/POSTGRES-CMS.md` | 7765 | 9757e6ed5e425188 |
-| `design/README.md` | 1469 | 4689e24d4eaa6df4 |
+| `design/README.md` | 1578 | 599770fe07b7111b |
 | `surface/README.md` | 1783 | f027c4c54473a4fe |
 | `surface/build.sh` | 619 | 61da4a00f0de15f0 |
 | `surface/bun.lock` | 758 | b84ce5d49ad02a55 |
