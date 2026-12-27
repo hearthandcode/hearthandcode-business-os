@@ -25,8 +25,8 @@ scrubbed record of that: the shape and the numbers, never the private content.
 
 ## The export
 
-- files: 42
-- export digest: `c93efe6bb5f5f5915c3a6fe9cb1ed93471e761c2b555e417ff50176c479947bc`
+- files: 45
+- export digest: `b16640cb8dee143764993eaa0fcfa7693e7d7338069ab08596e0e96340ffe649`
 - per-file digests: `LINEAGE.sha256`
 
 | file | bytes | sha256 (16) |
@@ -51,24 +51,27 @@ scrubbed record of that: the shape and the numbers, never the private content.
 | `design/MODULE-CONTRACT.md` | 5379 | b57d90614afc7d16 |
 | `design/OPEN-SOURCE.md` | 1381 | a08db738c18d4027 |
 | `design/POSTGRES-CMS.md` | 7765 | 9757e6ed5e425188 |
-| `design/README.md` | 1578 | 599770fe07b7111b |
+| `design/README.md` | 1673 | cc14974c55de83c6 |
 | `examples/starter/README.md` | 396 | 12e2fa8ee6665883 |
 | `examples/starter/bos/module.yaml` | 366 | 8e2fd76271041aad |
 | `examples/starter/docs/hello.md` | 388 | dda6ba6d86fdcf4e |
 | `surface/README.md` | 1783 | f027c4c54473a4fe |
-| `surface/build.sh` | 619 | 61da4a00f0de15f0 |
+| `surface/build.sh` | 752 | ee7f9b97bd375ff0 |
 | `surface/bun.lock` | 758 | b84ce5d49ad02a55 |
 | `surface/index.html` | 971 | 92e73373ae80fcc5 |
+| `surface/os.html` | 869 | b6f020ba7c4b5008 |
 | `surface/package.json` | 452 | 2139742461b3668d |
-| `surface/src/App.jsx` | 52166 | 2ce29423f282f048 |
+| `surface/src/App.jsx` | 52217 | 8c8a12a4a11db378 |
 | `surface/src/api.js` | 895 | 9a09ee1bc7134a12 |
 | `surface/src/main.jsx` | 184 | bc24bd3f74f4d144 |
+| `surface/src/os.css` | 2641 | e924c7c4b838cbbe |
+| `surface/src/os.jsx` | 5777 | 875ace5dd438e7cc |
 | `surface/src/styles.css` | 5158 | 8a62b7b73fe2ab4f |
 | `surface/src/tokens.css` | 837 | acf34d0dec5dc592 |
 | `tools/bos_api.py` | 14466 | c9baf5f4467072e4 |
 | `tools/bos_config.py` | 4133 | 10e130a5ecb2c257 |
 | `tools/bos_db.py` | 2239 | a7c83d4604dc34dd |
-| `tools/bos_serve.py` | 4196 | cd9416360ab370df |
+| `tools/bos_serve.py` | 5500 | e98064e7ca759622 |
 | `tools/bos_sync.py` | 48418 | 58b7eaedc55f7f19 |
 | `tools/docs_api.py` | 9286 | 4d27bf65d5148989 |
 | `tools/docs_index.py` | 23879 | ea76a3f0f5df6404 |

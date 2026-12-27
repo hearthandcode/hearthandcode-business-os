@@ -15,6 +15,7 @@ workstream. Draft v0.1, 2026-12-25 — **design only, not yet implemented**.
 | `DOCS-EMBEDDING.md` | the documentation surface and the LanceDB embedding sidecar for project-management docs |
 | `RESEARCH-STUDIO-OS.md` | the BOS as a miniature operating system — apps, the service runtime API, the research-studio CMS, standards, real-time delegation |
 | `OPEN-SOURCE.md` | the open-source boundary — what leaves, what never does, how the export is scrubbed |
+| `OS-SHELL.md` | the OS shell — apps and modules as icons, windows docked to anchor zones |
 
 **Status:** proposal. Read order: `BOS-v1.md` → the two contracts it points at →
 this file's siblings. Owner review is the next act; nothing here runs until

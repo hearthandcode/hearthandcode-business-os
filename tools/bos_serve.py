@@ -23,6 +23,26 @@ import bos_config
 ROOT = Path(__file__).resolve().parent.parent
 
 
+def starter_state() -> dict:
+    """The starter desk state — an empty, shaped overview (no business data layer in the public distribution)."""
+    from datetime import datetime, timezone
+    now = datetime.now(timezone.utc).replace(microsecond=0).isoformat()
+    zero = {"income": 0, "expenses": 0, "net": 0}
+    return {
+        "ok": True, "generated": now, "month": now[:7],
+        "money": {"month": dict(zero), "all_time": dict(zero), "transactions": []},
+        "hours": {"month": 0, "all_time": 0, "line": 80, "remaining_this_month": 80,
+                  "over_line": False, "entries": []},
+        "budget": {"categories": []}, "projects": [],
+        "registry": {"statuses": ["candidate", "ready", "active", "blocked", "done", "parked"],
+                     "stages": ["R0", "R1", "R2", "R3", "R4", "R5"], "updated": None},
+        "ledger": {"stance": None, "offers": [], "pricing": None, "open_questions": [],
+                   "next_actions": [], "funding_routes": [], "decisions": []},
+        "threads": [], "proposals": [], "runs": [], "roster": [], "signals": [], "risks": [],
+        "spandala": {"nodes": None, "edges": None, "tensions": None}, "problems": [],
+    }
+
+
 class Handler(BaseHTTPRequestHandler):
     server_version = "hcc-bos-serve/0.1"
     static_dir = ROOT / "surface" / "dist"
@@ -58,6 +78,8 @@ class Handler(BaseHTTPRequestHandler):
         u = urlsplit(self.path)
         p = u.path
         try:
+            if p in ("/api/state", "/api/v1/state"):
+                return self._json(200, starter_state())
             if p == "/api/v1":
                 return self._json(200, {"ok": True, "service": "bos-serve",
                                         "routes": ["/api/v1/health", "/api/v1/modules", "/api/v1/modules/<id>",

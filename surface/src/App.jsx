@@ -1060,3 +1060,5 @@ function Embeddings() {
     </div>
   );
 }
+
+export { Modules, Docs, Embeddings, ModulePage };
