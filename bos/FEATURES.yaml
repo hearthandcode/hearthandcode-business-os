@@ -260,3 +260,59 @@ features:
   updated: '2026-12-27'
   done_when: clicking a tree node opens the module page or the doc chunks in the right
     pane
+- id: FEAT-016
+  title: Open-source distribution — export boundary, public repo, dual licence, quickstart
+  status: implemented
+  phase: OS
+  summary: 'The BOS as a public, installable product: bos/public-manifest.yaml + tools/public_sync.py
+    (scrub, leak scan, mirror-delete), the public repo hearthandcode-business-os (Forgejo
+    + GitHub, fresh history), dual licence Apache-2.0 + CC-BY-4.0, and INSTALL / QUICKSTART
+    / examples/starter.'
+  created: '2026-12-27'
+  updated: '2026-12-27'
+  done_when: public_sync.py --check is clean and a stranger can follow INSTALL.md
+    to a running /api/v1/health
+- id: FEAT-017
+  title: OS shell — apps and modules as icons, windows docked to anchor zones
+  status: implemented
+  phase: OS
+  summary: 'surface/os.html + os.jsx: top bar apps from bos/apps.yaml, module tiles
+    in the Launcher, windows docked to left/center/right/bottom zones with focus stack,
+    dock buttons and close.'
+  created: '2026-12-27'
+  updated: '2026-12-27'
+  done_when: /business/os.html opens a window for an app or a module and docks it
+- id: FEAT-018
+  title: App registry — bos/apps.yaml, /api/v1/apps, app context
+  status: implemented
+  phase: A1
+  summary: bos/apps.yaml (hcc.bos.apps.v1) as the app registry; tools/bos_api.py loads
+    it and serves /api/v1/apps, /api/v1/apps/<id> and /api/v1/apps/<id>/context (context
+    + tools); the shell renders apps from the API and filters active from planned.
+  created: '2026-12-27'
+  updated: '2026-12-27'
+  done_when: GET /api/v1/apps returns 16 kind:app entries and the shell top bar shows
+    the active ones
+- id: FEAT-019
+  title: Business Management Suite — the 16 apps (initial plan)
+  status: planned
+  phase: A2
+  summary: 'The 16 business management apps a solo founder running on agentic AI needs
+    — each a window over a canonical surface with its API as the assistant''s tool
+    boundary: money, hours, projects, kanban, contacts, pipeline, inbox, calendar,
+    notes, research, experiments, legal, content, vendors, agents, goals. Plan: design/APP-SUITE.md.'
+  created: '2026-12-27'
+  updated: '2026-12-27'
+  done_when: all 16 apps are active in bos/apps.yaml with their API verbs and window
+- id: FEAT-020
+  title: Money app — /api/v1/money/transactions + the Money window (A2)
+  status: implemented
+  phase: A2
+  summary: 'The first real app: tools/money_api.py serves GET/POST /api/v1/money/transactions
+    over books/TRANSACTIONS.jsonl (store-validated writes, categories from BUDGET.yaml,
+    summary), dispatched from bos_api and biz_surface (event money.tx.added); surface/src/MoneyApp.jsx
+    renders the window in the OS shell; bos/apps.yaml money becomes active.'
+  created: '2026-12-27'
+  updated: '2026-12-27'
+  done_when: POST /api/v1/money/transactions appends a validated record to the books
+    and the Money window shows it

@@ -27,3 +27,4 @@
 .os-tile-ico{color:var(--gold);font-size:1.1rem}
 .os-tile-id{font-size:.72rem;overflow-wrap:anywhere}
 @media (max-width:1100px){.os-zones{grid-template-columns:1fr;grid-template-rows:auto;grid-template-areas:"center" "left" "right" "bottom"}}
+.os-planned{border:1px solid var(--line);background:var(--panel2);color:var(--ink);border-radius:8px;padding:.30rem .45rem;font-size:.82rem}

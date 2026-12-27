@@ -407,6 +407,12 @@ def get(path: str, qs: dict):
             return app_context(p[len("/apps/"):-len("/context")])
         if p.startswith("/apps/"):
             return app(p[len("/apps/"):])
+        if p == "/money" or p.startswith("/money/"):
+            try:
+                import money_api
+            except Exception:
+                return 503, {"ok": False, "error": "the money app needs the business data layer (books/…) — not in this distribution"}
+            return money_api.get(p, qs)
         if p == "/docs" or p.startswith("/docs/"):
             import docs_api
             return docs_api.get(p, qs)

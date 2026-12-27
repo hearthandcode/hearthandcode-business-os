@@ -19,14 +19,14 @@ scrubbed record of that: the shape and the numbers, never the private content.
 
 | what | count |
 |---|---|
-| features (`bos/FEATURES.yaml`) | 15 — 7 implemented, 3 in-progress, 5 proposed |
-| implementation plans (`bos/IMPLEMENTATION-PLAN.yaml`) | 15 |
-| plan steps | 51 |
+| features (`bos/FEATURES.yaml`) | 20 — 11 implemented, 3 in-progress, 1 planned, 5 proposed |
+| implementation plans (`bos/IMPLEMENTATION-PLAN.yaml`) | 20 |
+| plan steps | 77 |
 
 ## The export
 
-- files: 47
-- export digest: `a40326a8814068f2fb41bd14c16cb704c9603fcafaed7e758ebd5cedffc1def0`
+- files: 50
+- export digest: `3172440f1f26c5cd014234474fa6ce47c6f28a2471353ccfaf21bdbb4d4f53d0`
 - per-file digests: `LINEAGE.sha256`
 
 | file | bytes | sha256 (16) |
@@ -37,15 +37,16 @@ scrubbed record of that: the shape and the numbers, never the private content.
 | `LICENSING.md` | 781 | 291ca325b73f9865 |
 | `QUICKSTART.md` | 863 | 6edbc227242d56cb |
 | `README.md` | 2721 | 6b2db8cd8f661890 |
-| `bos/FEATURES.yaml` | 9682 | 017e3b52f0f9fbf7 |
-| `bos/IMPLEMENTATION-PLAN.yaml` | 9383 | daff64c072c2fd9c |
-| `bos/apps.yaml` | 4902 | 989ab6f683e64ad6 |
+| `bos/FEATURES.yaml` | 12537 | 60e15fa7915c23e1 |
+| `bos/IMPLEMENTATION-PLAN.yaml` | 13570 | 2a864d2d0beb47ef |
+| `bos/apps.yaml` | 10574 | 631bcd7032957df5 |
 | `bos/config.example.yaml` | 884 | 2931a1e0411dc05a |
 | `bos/docs-sources.example.yaml` | 420 | 127ff30b98fb8d56 |
 | `bos/migrations/0001-bos.sql` | 13047 | 3b4c992fc783469c |
 | `bos/sources.example.yaml` | 564 | 565be4811ee44426 |
 | `design/AGENT-API.md` | 5929 | e05393159affed7a |
-| `design/APPS-AND-INTEGRATIONS.md` | 5574 | 53c75c68cbc47757 |
+| `design/APP-SUITE.md` | 6230 | c2d139b916097c05 |
+| `design/APPS-AND-INTEGRATIONS.md` | 5884 | ecb1c7853c29b8f6 |
 | `design/BOS-v1.md` | 11876 | 9cd84f4c0f302ca1 |
 | `design/DESIGN-SYSTEM.md` | 4135 | 9c433c3c7d4774b2 |
 | `design/DOCS-EMBEDDING.md` | 8475 | de4b075ccb7fc048 |
@@ -53,7 +54,7 @@ scrubbed record of that: the shape and the numbers, never the private content.
 | `design/MODULE-CONTRACT.md` | 5379 | b57d90614afc7d16 |
 | `design/OPEN-SOURCE.md` | 1381 | a08db738c18d4027 |
 | `design/POSTGRES-CMS.md` | 7765 | 9757e6ed5e425188 |
-| `design/README.md` | 1786 | 8f12cf97fa3294a1 |
+| `design/README.md` | 1930 | fdbb34dbee722eed |
 | `examples/starter/README.md` | 396 | 12e2fa8ee6665883 |
 | `examples/starter/bos/module.yaml` | 366 | 8e2fd76271041aad |
 | `examples/starter/docs/hello.md` | 388 | dda6ba6d86fdcf4e |
@@ -64,13 +65,14 @@ scrubbed record of that: the shape and the numbers, never the private content.
 | `surface/os.html` | 869 | b6f020ba7c4b5008 |
 | `surface/package.json` | 452 | 2139742461b3668d |
 | `surface/src/App.jsx` | 52217 | 8c8a12a4a11db378 |
+| `surface/src/MoneyApp.jsx` | 4312 | 7bcb6dc5ce926b12 |
 | `surface/src/api.js` | 895 | 9a09ee1bc7134a12 |
 | `surface/src/main.jsx` | 184 | bc24bd3f74f4d144 |
-| `surface/src/os.css` | 2641 | e924c7c4b838cbbe |
-| `surface/src/os.jsx` | 6898 | 721234a42ae5fd54 |
+| `surface/src/os.css` | 2782 | 9aa20803dd9e34e9 |
+| `surface/src/os.jsx` | 7660 | a12ad80db75c57a6 |
 | `surface/src/styles.css` | 5158 | 8a62b7b73fe2ab4f |
 | `surface/src/tokens.css` | 837 | acf34d0dec5dc592 |
-| `tools/bos_api.py` | 16143 | f78567093a0df289 |
+| `tools/bos_api.py` | 16455 | a8a829029296a803 |
 | `tools/bos_config.py` | 4133 | 10e130a5ecb2c257 |
 | `tools/bos_db.py` | 2239 | a7c83d4604dc34dd |
 | `tools/bos_serve.py` | 5500 | e98064e7ca759622 |
@@ -78,3 +80,4 @@ scrubbed record of that: the shape and the numbers, never the private content.
 | `tools/docs_api.py` | 9286 | 4d27bf65d5148989 |
 | `tools/docs_index.py` | 23879 | ea76a3f0f5df6404 |
 | `tools/features.py` | 10648 | 0e681ce565502082 |
+| `tools/money_api.py` | 3694 | a1d78ba7e9186c79 |

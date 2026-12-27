@@ -54,7 +54,7 @@ apps:
     title: Money & Expense Tracker
     icon: "¤"
     kind: app
-    status: planned
+    status: active
     summary: The business ledger — income and expense transactions, the budget ceilings, the hours guard.
     route: /api/v1/money
     tools: [tx_list, tx_add]
@@ -65,8 +65,9 @@ apps:
       the fields you inferred, then call tx_add; never invent an amount.
       Recognition examples: "I subscribed to a month of Minimax at $200 for my
       agentic workflows" -> tx_add(direction=expense, amount=200, category=
-      subscriptions, project=...).
+      tools, project=...).
     refs: [books/TRANSACTIONS.jsonl, books/BUDGET.yaml]
+    categories: [domain, hosting, compute, tools, marketing, ads, legal, filing-fees, publishing, other]
   - id: projects
     title: Project Manager
     icon: "▣"
@@ -103,6 +104,153 @@ apps:
       You are the assistant inside the Contact Ledger. You can list, add and
       update contacts; never store a credential or a private note that the owner
       did not dictate.
+  - id: hours
+    title: Time & Hours Tracker
+    icon: "◷"
+    kind: app
+    status: planned
+    summary: The hours log and the 80-hour guard — build and delivery hours by kind and project.
+    route: /api/v1/hours
+    tools: [hours_list, hours_add]
+    context: >-
+      You are the assistant inside the Time & Hours Tracker. You can read the
+      hours log and add hours (date, hours, kind, project, note). The monthly
+      guard is 80 hours; never round a figure without saying so.
+    refs: [books/HOURS.jsonl, books/BUDGET.yaml]
+  - id: pipeline
+    title: Funding & Pipeline
+    icon: "⇗"
+    kind: app
+    status: planned
+    summary: The funding and sales pipeline — applications, deadlines, status.
+    route: /api/v1/pipeline
+    tools: [pipeline_list, application_add, application_set]
+    context: >-
+      You are the assistant inside Funding & Pipeline. You can list the live
+      routes and applications, add one, and change its status. Never invent a
+      deadline or a status.
+    refs: [vault/revenue/]
+  - id: inbox
+    title: Inbox & Triage
+    icon: "⌂"
+    kind: app
+    status: planned
+    summary: The triage queue — proposals, stale threads, questions waiting for a decision.
+    route: /api/v1/inbox
+    tools: [inbox_list, triage_accept, triage_decline]
+    context: >-
+      You are the assistant inside Inbox & Triage. You can list what waits for a
+      decision and record the owner's accept or decline; the decision is the
+      owner's, never yours.
+    refs: [bos.proposals, bos.work_items]
+  - id: calendar
+    title: Calendar & Cadence
+    icon: "◫"
+    kind: app
+    status: planned
+    summary: What is due, what is overdue, and the cadence of reviews.
+    route: /api/v1/calendar
+    tools: [agenda, due_soon]
+    context: >-
+      You are the assistant inside Calendar & Cadence. You can read the agenda:
+      due dates and review dates across threads, risks and projects.
+    refs: [bos.threads, bos.risks]
+  - id: notes
+    title: Notes & Knowledge
+    icon: "✎"
+    kind: app
+    status: planned
+    summary: Dated working notes — append-only, searchable.
+    route: /api/v1/notes
+    tools: [notes_list, note_add, note_search]
+    context: >-
+      You are the assistant inside Notes & Knowledge. Notes are append-only:
+      you can add one and search them; never rewrite a note.
+    refs: [bos.ledger]
+  - id: research
+    title: Research Desk
+    icon: "⌕"
+    kind: app
+    status: planned
+    summary: Open questions, sources, and the reading queue.
+    route: /api/v1/research
+    tools: [question_list, source_add]
+    context: >-
+      You are the assistant inside the Research Desk. You can list the open
+      questions and add a source; keep evidence class and locator intact.
+    refs: [bos.risks, vault/]
+  - id: experiments
+    title: Experiments & Evidence
+    icon: "⚗"
+    kind: app
+    status: planned
+    summary: Preregistered tests and their verdicts — hypothesis, bar, falsifier, result.
+    route: /api/v1/experiments
+    tools: [experiment_list, experiment_preregister, experiment_verdict]
+    context: >-
+      You are the assistant inside Experiments & Evidence. Preregister before
+      the test; report the verdict as the record holds it — positive or negative.
+    refs: [design/RESEARCH-STUDIO-OS.md]
+  - id: legal
+    title: Legal & Compliance
+    icon: "§"
+    kind: app
+    status: planned
+    summary: Risks, filings, policies — what is due and what is already done.
+    route: /api/v1/legal
+    tools: [risk_list, filing_list]
+    context: >-
+      You are the assistant inside Legal & Compliance. You can read the risk
+      register and the filings list; you never give legal advice.
+    refs: [security/RISK-REGISTER.yaml, vault/legal/]
+  - id: content
+    title: Content & Publishing
+    icon: "✍"
+    kind: app
+    status: planned
+    summary: Drafts, posts, and the publishing queue.
+    route: /api/v1/content
+    tools: [draft_list, draft_add, publish_queue]
+    context: >-
+      You are the assistant inside Content & Publishing. You can list and add
+      drafts and show the publish queue; publishing itself is the owner's act.
+    refs: [vault/content/]
+  - id: vendors
+    title: Vendors & Subscriptions
+    icon: "⛁"
+    kind: app
+    status: planned
+    summary: Vendors and subscriptions — what is paid, to whom, and when it renews.
+    route: /api/v1/vendors
+    tools: [vendor_list, renewal_due]
+    context: >-
+      You are the assistant inside Vendors & Subscriptions. You can list the
+      vendors and what renews; the spend itself is read from the books.
+    refs: [vault/vendors/, books/BUDGET.yaml]
+  - id: agents
+    title: Agents & Fleet
+    icon: "✧"
+    kind: app
+    status: planned
+    summary: The agent roster, the runs, and the proposals awaiting acceptance.
+    route: /api/v1/agents
+    tools: [agents_list, runs_list, proposal_accept]
+    context: >-
+      You are the assistant inside Agents & Fleet. You can read the roster and
+      the runs; accepting a proposal is the owner's decision, recorded as such.
+    refs: [agents/ROSTER.yaml, agents/PROPOSALS.yaml, agents/RUNS.yaml]
+  - id: goals
+    title: Goals & Roadmap
+    icon: "◈"
+    kind: app
+    status: planned
+    summary: Goals, milestones, and the quarter's shape.
+    route: /api/v1/goals
+    tools: [goals_list, milestone_set]
+    context: >-
+      You are the assistant inside Goals & Roadmap. You can list the goals and
+      record a milestone; you never invent a target the owner did not state.
+    refs: [vault/goals/, projects/REGISTRY.yaml]
   - id: gmail
     title: Gmail
     icon: "✉"

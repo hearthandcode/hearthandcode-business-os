@@ -3,6 +3,7 @@ import { useCallback, useEffect, useRef, useState } from 'react';
 import { createRoot } from 'react-dom/client';
 import { getJSON } from './api.js';
 import { Modules, Docs, Embeddings, ModulePage } from './App.jsx';
+import MoneyApp from './MoneyApp.jsx';
 import './tokens.css';
 import './styles.css';
 import './os.css';
@@ -102,11 +103,23 @@ function OsShell() {
     <div className="os">
       <header className="os-bar">
         <span className="os-brand">◈ Hearth &amp; Code OS</span>
-        {appList.map((a) => (
+        {appList.filter((a) => (a.status || 'active') === 'active').map((a) => (
           <button key={a.id} className="os-appbtn" onClick={() => openApp(a)} title={a.title}>
             <span className="os-ico">{a.icon}</span>{a.title}
           </button>
         ))}
+        {appList.some((a) => (a.status || 'active') !== 'active') ? (
+          <select className="os-planned" value="" onChange={(e) => {
+            const a = appList.find((x) => x.id === e.target.value);
+            if (a) openApp(a);
+            e.target.value = '';
+          }}>
+            <option value="">planned ({appList.filter((a) => (a.status || 'active') !== 'active').length})…</option>
+            {appList.filter((a) => (a.status || 'active') !== 'active').map((a) => (
+              <option key={a.id} value={a.id}>{a.icon} {a.title}</option>
+            ))}
+          </select>
+        ) : null}
         <span className="os-grow" />
         <span className="muted small">dock a window: ◧ left · ▣ center · ◨ right · ▁ bottom</span>
         <a className="os-link small" href="./index.html">classic desk</a>
@@ -134,6 +147,7 @@ function OsShell() {
                     : w.app === 'modules' ? <Modules />
                     : w.app === 'docs' ? <Docs />
                     : w.app === 'embeddings' ? <Embeddings />
+                    : w.app === 'money' ? <MoneyApp />
                     : w.app ? <AppPlaceholder app={appList.find((a) => a.id === w.app) || { id: w.app, title: w.title }} />
                     : w.moduleId ? <ModuleWindow id={w.moduleId} />
                     : null}

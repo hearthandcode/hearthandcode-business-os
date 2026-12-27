@@ -283,3 +283,119 @@ plans:
       pane
     status: done
     evidence: surface/src/App.jsx Docs tree + DocView pane; search results in pane
+- id: PLAN-016
+  feature: FEAT-016
+  status: planned
+  steps:
+  - id: STEP-01
+    title: public_sync.py + bos/public-manifest.yaml — scrub rules, leak scan (exit
+      3), mirror-delete
+    status: done
+    evidence: 'tools/public_sync.py + bos/public-manifest.yaml; PR #14 (4649dafd)'
+  - id: STEP-02
+    title: public repo hearthandcode-business-os (Forgejo + GitHub) + dual licence
+    status: done
+    evidence: 'hearthandcode-business-os on Forgejo + GitHub; Apache-2.0 + CC-BY-4.0;
+      PR #15 (3b54f022)'
+  - id: STEP-03
+    title: bos_serve.py + INSTALL.md / QUICKSTART.md + examples/starter
+    status: done
+    evidence: 'tools/bos_serve.py starter_state; public/INSTALL.md + QUICKSTART.md
+      + examples/starter; PR #16 (1657d3f)'
+- id: PLAN-017
+  feature: FEAT-017
+  status: planned
+  steps:
+  - id: STEP-01
+    title: os.html + os.jsx — top bar apps, Launcher tiles, 4 dock zones, focus stack,
+      close
+    status: done
+    evidence: 'surface/src/os.jsx + os.css; PR #17 (4b29547)'
+  - id: STEP-02
+    title: build.sh builds os.js and copies os.html; served at /business/os.html
+    status: done
+    evidence: surface/build.sh; http://127.0.0.1:5290/business/os.html 200
+- id: PLAN-018
+  feature: FEAT-018
+  status: planned
+  steps:
+  - id: STEP-01
+    title: bos/apps.yaml (hcc.bos.apps.v1) + /api/v1/apps, /api/v1/apps/<id>, /context
+    status: done
+    evidence: 'tools/bos_api.py apps()/app()/app_context(); PR #18 (8762566)'
+  - id: STEP-02
+    title: shell renders apps from the registry; active in the top bar, planned in
+      the dropdown
+    status: done
+    evidence: surface/src/os.jsx OsShell active/planned split; os.css .os-planned
+- id: PLAN-019
+  feature: FEAT-019
+  status: planned
+  steps:
+  - id: STEP-01
+    title: 'money — Money & Expense Tracker: books/TRANSACTIONS.jsonl + BUDGET categories'
+    status: done
+    evidence: FEAT-020 — tools/money_api.py + MoneyApp.jsx; /api/v1/money/transactions
+  - id: STEP-02
+    title: 'hours — Time & Hours Tracker: books/HOURS.jsonl + 80h guard'
+    status: todo
+  - id: STEP-03
+    title: 'projects — Project Manager: projects/REGISTRY.yaml + logs'
+    status: todo
+  - id: STEP-04
+    title: 'kanban — Kanban Board: bos.work_items by status'
+    status: todo
+  - id: STEP-05
+    title: 'contacts — Contact Ledger: the contact ledger (vault/contacts/)'
+    status: todo
+  - id: STEP-06
+    title: 'pipeline — Funding & Pipeline: applications and deadlines'
+    status: todo
+  - id: STEP-07
+    title: 'inbox — Inbox & Triage: proposals, stale threads, questions'
+    status: todo
+  - id: STEP-08
+    title: 'calendar — Calendar & Cadence: due dates and review dates'
+    status: todo
+  - id: STEP-09
+    title: 'notes — Notes & Knowledge: append-only notes ledger'
+    status: todo
+  - id: STEP-10
+    title: 'research — Research Desk: questions and sources'
+    status: todo
+  - id: STEP-11
+    title: 'experiments — Experiments & Evidence: preregister + verdict'
+    status: todo
+  - id: STEP-12
+    title: 'legal — Legal & Compliance: risk register + filings'
+    status: todo
+  - id: STEP-13
+    title: 'content — Content & Publishing: drafts and publish queue'
+    status: todo
+  - id: STEP-14
+    title: 'vendors — Vendors & Subscriptions: vendors and renewals'
+    status: todo
+  - id: STEP-15
+    title: 'agents — Agents & Fleet: roster, runs, proposals'
+    status: todo
+  - id: STEP-16
+    title: 'goals — Goals & Roadmap: goals and milestones'
+    status: todo
+- id: PLAN-020
+  feature: FEAT-020
+  status: planned
+  steps:
+  - id: STEP-01
+    title: tools/money_api.py + bos_api/biz_surface dispatch (money.tx.added event)
+    status: done
+    evidence: tools/money_api.py; GET/POST /api/v1/money/transactions 200, bad category
+      400
+  - id: STEP-02
+    title: surface/src/MoneyApp.jsx — add form, summary, transactions table (OS window)
+    status: done
+    evidence: surface/src/MoneyApp.jsx wired in os.jsx; os.js built 467,435 bytes
+  - id: STEP-03
+    title: bos/apps.yaml money active + categories; design/APP-SUITE.md
+    status: done
+    evidence: bos/apps.yaml money status active; design/APP-SUITE.md registered in
+      design/README.md

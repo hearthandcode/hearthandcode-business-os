@@ -21,6 +21,11 @@ An **app** is a manifest in `bos/apps.yaml`:
 The shell gets the list from `GET /api/v1/apps`; `GET /api/v1/apps/<id>` returns
 the manifest; `GET /api/v1/apps/<id>/context` returns the context block + tools.
 
+The suite of 16 `kind: app` entries — the business management apps — is
+planned in `design/APP-SUITE.md` (FEAT-019). The first one built is **Money**
+(A2): `tools/money_api.py` serves `GET/POST /api/v1/money/transactions` over
+`books/TRANSACTIONS.jsonl` and `surface/src/MoneyApp.jsx` renders its window.
+
 ## 2 · The API adapter layer — external services as apps
 
 One **adapter** per provider, a data file + a thin Python module:
