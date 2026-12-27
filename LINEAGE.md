@@ -25,8 +25,8 @@ scrubbed record of that: the shape and the numbers, never the private content.
 
 ## The export
 
-- files: 50
-- export digest: `eab0795e254ee1eeca455b1e497200aeb438b63aaed1488104ac9b077a7afdfc`
+- files: 51
+- export digest: `a4b048c09969b1dcbc541fa33bb9efdf86384ec3f5c4f7f2d30966bf8b9f32cd`
 - per-file digests: `LINEAGE.sha256`
 
 | file | bytes | sha256 (16) |
@@ -38,6 +38,7 @@ scrubbed record of that: the shape and the numbers, never the private content.
 | `QUICKSTART.md` | 863 | 6edbc227242d56cb |
 | `README.md` | 2721 | 6b2db8cd8f661890 |
 | `bos/FEATURES.yaml` | 12552 | 377e181e0f4d95ea |
+| `bos/IDEAS.yaml` | 12096 | 2b0e82976b428888 |
 | `bos/IMPLEMENTATION-PLAN.yaml` | 13570 | 2a864d2d0beb47ef |
 | `bos/apps.yaml` | 10574 | 631bcd7032957df5 |
 | `bos/config.example.yaml` | 884 | 2931a1e0411dc05a |

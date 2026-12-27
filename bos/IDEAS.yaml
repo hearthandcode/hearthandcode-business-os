@@ -1,0 +1,276 @@
+schema: hcc.bos.ideas.v1
+version: 1
+artifact_class: source
+status: candidate
+review_status: owner-review-required
+verified: false
+non_self_authorizing: true
+canonical_writeback: false
+epistemic_class: proposal
+updated: '2026-12-27'
+description: >
+  The ideas ledger of the Business Operating System: candidate directions that
+  are not yet features. An idea is not a commitment — it names a thing worth
+  considering, why, its smallest test and where it came from. When an idea is
+  taken up it becomes a feature row in bos/FEATURES.yaml (with a plan in
+  bos/IMPLEMENTATION-PLAN.yaml) and its status here becomes `adopted`.
+statuses: [proposed, exploring, adopted, parked, rejected]
+areas: [apps, work, research, registry, docs, ops, public]
+ideas:
+  - id: IDEA-001
+    title: App assistant endpoint — POST /api/v1/apps/<id>/assistant (A3)
+    status: proposed
+    area: apps
+    summary: >
+      The app's context + tools (from /api/v1/apps/<id>/context) go to the
+      gateway model; the model may call the app's own /api/v1 verbs; the reply
+      and every tool call land in bos.events.
+    next_test: >
+      the Money app answers "what did I spend on tools this month" with one
+      read-only tx_list call and an inline reply.
+    source: design/APPS-AND-INTEGRATIONS.md §in-app assistant (A3)
+    related: [FEAT-018, FEAT-019]
+  - id: IDEA-002
+    title: Hours app — /api/v1/hours over books/HOURS.jsonl (A2b)
+    status: proposed
+    area: apps
+    summary: >
+      The same recipe as money: read the hours log and BUDGET's hours_guard
+      (80 h/month), write through store.validate_hours, and show the monthly
+      total against the guard in a window.
+    next_test: >
+      GET /api/v1/hours returns the log + monthly total; POST appends a
+      validated entry; the window shows the total against the 80 h guard.
+    source: design/APP-SUITE.md §order of build (A2b); bos/apps.yaml hours
+    related: [FEAT-019]
+  - id: IDEA-003
+    title: Credential vault + adapter runtime + the Notion adapter (A4)
+    status: proposed
+    area: apps
+    summary: >
+      bos.credentials (a 0600 master key, `bos keys` to add/rotate), a
+      bos/adapters.yaml descriptor per provider (provider, actions with
+      params → http method+path, auth), and one live adapter — Notion first.
+    next_test: >
+      `bos keys` stores a Notion token; notion_search reads one page through
+      the adapter and records the call in bos.events.
+    source: design/APPS-AND-INTEGRATIONS.md §adapter layer (A4)
+    related: [FEAT-018]
+  - id: IDEA-004
+    title: OAuth service (PKCE, loopback callback) + the Gmail app (A5)
+    status: proposed
+    area: apps
+    summary: >
+      Authorization-code + PKCE with a loopback callback on the desk port
+      (http://127.0.0.1:5292/oauth/callback); tokens live in bos.credentials;
+      gmail_search / gmail_get / gmail_draft as the first OAuth app.
+    next_test: >
+      the OAuth callback completes for Gmail and gmail_search returns threads.
+    source: design/APPS-AND-INTEGRATIONS.md (A5)
+  - id: IDEA-005
+    title: In-window assistant pane
+    status: proposed
+    area: apps
+    summary: >
+      A chat pane inside each app window that calls the app's assistant
+      endpoint and shows pending tool calls for the owner's acceptance before
+      any external effect.
+    next_test: a Money window chat box that calls tx_list and renders the answer.
+    source: design/APPS-AND-INTEGRATIONS.md §the in-app assistant
+    related: [IDEA-001]
+  - id: IDEA-006
+    title: Command palette (⌘K) across apps, modules and docs
+    status: proposed
+    area: apps
+    summary: >
+      One search over the existing APIs — apps, modules, docs, routes — from
+      the shell; the Launcher becomes a command palette.
+    next_test: >
+      the shortcut opens a palette that lists apps + module hits + doc hits
+      from /api/v1/apps, /api/v1/modules and /api/v1/docs/search.
+    source: design/OS-SHELL.md
+    related: [FEAT-017]
+  - id: IDEA-007
+    title: Item model and /api/v1/items (OS-2)
+    status: proposed
+    area: work
+    summary: >
+      One generic work item (bos.work_items + item_edges) with the closed
+      kind vocabulary (thread, task, idea, feature, request, spec, research,
+      question, risk, decision, note) and a single read API.
+    next_test: GET /api/v1/items?kind=idea returns the ideas ledger rows.
+    source: design/RESEARCH-STUDIO-OS.md §service runtime API (OS-2)
+    related: [FEAT-008]
+  - id: IDEA-008
+    title: Project registration and templates (OS-3)
+    status: proposed
+    area: work
+    summary: >
+      POST /api/v1/projects registers a repo/project in one call (writes
+      bos/module.yaml or a registry row) and project templates (research,
+      software, funding, thealogy, ops) name the enabled item kinds, the
+      status ladder and the required links.
+    next_test: >
+      registering a scratch repo writes a module manifest the next bos_sync
+      picks up.
+    source: design/RESEARCH-STUDIO-OS.md (OS-3)
+  - id: IDEA-009
+    title: Research-studio objects — paper, claim, source, experiment, protocol, dataset, result, review (OS-4)
+    status: proposed
+    area: research
+    summary: >
+      The studio's own schemas: claim carries an epistemic class and its
+      sources (locator + digest); experiment carries preregistration → result
+      → verdict; paper links to its claims.
+    next_test: >
+      one claim record with an epistemic class, a source locator and a digest,
+      rendered in a window.
+    source: design/RESEARCH-STUDIO-OS.md §the CMS (OS-4)
+  - id: IDEA-010
+    title: Standards library and rigor gates (OS-5)
+    status: proposed
+    area: research
+    summary: >
+      Ingest the standards (NIST SP 800, ISO/IEC 25010, IEEE 12207/29148,
+      ACM/IEEE-CS curriculum & ethics, Belmont, Singapore Statement, the
+      ARR/NeurIPS checklist, the house epistemic grammar) into the docs index;
+      distil each to one page (principles · checklist · falsifier · gate);
+      wire the gates on publication.
+    next_test: >
+      one standard distilled to a checklist and enforced by one gate check.
+    source: design/RESEARCH-STUDIO-OS.md §rigor (OS-5)
+  - id: IDEA-011
+    title: Claims, leases and the work queue (OS-6)
+    status: proposed
+    area: work
+    summary: >
+      A lease on a thread/item (claimed_by, claimed_at, ttl), a session
+      registry, and GET /api/v1/work?status=ready — the queue the centralized
+      orchestrator reads to delegate; every step is an event.
+    next_test: >
+      GET /api/v1/work lists the ready todo steps of the implementation plan;
+      claiming one writes a lease in bos.events.
+    source: design/RESEARCH-STUDIO-OS.md §real-time agile delegation (OS-6); design/AGENT-API.md
+  - id: IDEA-012
+    title: Doctrine and the public record (OS-7)
+    status: proposed
+    area: research
+    summary: >
+      The studio's public claim is the record — preregistrations, falsifiers,
+      receipts, reproducible artifacts; preprints and external artifacts built
+      from them. Rigor is a method, not a credential.
+    next_test: one small preregistered experiment with a published verdict.
+    source: design/RESEARCH-STUDIO-OS.md §rigor (OS-7)
+  - id: IDEA-013
+    title: Docs index maturity — module_id on chunks, FTS/hybrid, reindex on the timer (D4)
+    status: proposed
+    area: docs
+    summary: >
+      Chunks currently carry an empty module_id; search is vector-only; the
+      index is reindexed by hand. Map chunks to modules, add FTS and hybrid
+      modes, and let the 15-min bos-sync timer reindex on change.
+    next_test: >
+      docs_search mode=hybrid returns chunks with module_id set, and the
+      timer reindexes without the manual call.
+    source: design/DOCS-EMBEDDING.md
+    related: [FEAT-011, FEAT-012]
+  - id: IDEA-014
+    title: bos.metrics from the books
+    status: proposed
+    area: registry
+    summary: >
+      bos.metrics is empty today. Derive real rows in bos_sync from the books
+      and ledgers: hours used vs the 80 h guard, spend vs ceilings, open
+      risks, stale threads.
+    next_test: bos_sync writes one row per month computed from books/.
+    source: design/POSTGRES-CMS.md (bos.metrics)
+  - id: IDEA-015
+    title: Thread lanes from other repos into bos.threads
+    status: proposed
+    area: registry
+    summary: >
+      Read the thread ledgers of harness, caw, sacred and ops into
+      bos.threads so one queue shows all lines of work — today's threads touch
+      only four modules and 78 of 87 modules have no next_action.
+    next_test: one other repo's thread ledger yields a thread in bos.threads with its module_id.
+    source: design/BOS-v1.md §threads
+  - id: IDEA-016
+    title: Manifest coverage for the last three modules
+    status: proposed
+    area: registry
+    summary: >
+      bos/module.yaml for harness/sigil, sacred/thealogy and ops/vigil —
+      deferred pending the owner's decisions on their canonical paths.
+    next_test: the owner names a path; one manifest lands and syncs.
+    source: deferred manifest PRs (owner decision)
+  - id: IDEA-017
+    title: Harness workroom registry ingestion
+    status: proposed
+    area: registry
+    summary: >
+      The harness workrooms (coordination/topology.v1.yaml, 224 entries) as
+      modules or items in the BOS registry.
+    next_test: one sync reads the topology file into bos.modules / bos.edges.
+    source: session deferred notes (2026-12-26)
+  - id: IDEA-018
+    title: Agents as modules
+    status: proposed
+    area: registry
+    summary: >
+      Register the five roster agents (steward, treasurer, …) as modules of
+      kind `agent` so they show in the OS and the registry.
+    next_test: "the roster sync adds kind: agent rows to bos.modules."
+    source: agents/ROSTER.yaml; design/MODULE-CONTRACT.md
+  - id: IDEA-019
+    title: Receipts convention for this repo
+    status: proposed
+    area: ops
+    summary: >
+      hearth-and-code-business has no receipts/ convention (the corpus does):
+      consequential changes are recorded through PRs and bos.events only.
+    next_test: one receipt file for the next consequential change.
+    source: receipts/ (empty); design/BOS-v1.md §records
+  - id: IDEA-020
+    title: Public starter — the desk on a public install
+    status: proposed
+    area: public
+    summary: >
+      The public export runs the API-first starter (bos_serve.py); the full
+      desk needs the business data layer. Ship an optional desk path (venv
+      python, docs tab optional) and a write example in QUICKSTART.
+    next_test: >
+      following INSTALL.md, a stranger gets the desk at localhost serving the
+      starter module with no private data.
+    source: design/OPEN-SOURCE.md; public/INSTALL.md
+    related: [FEAT-016]
+  - id: IDEA-021
+    title: bos.features and bos.plans in Postgres (migration 0002)
+    status: proposed
+    area: registry
+    summary: >
+      The two ledgers are not synced into schema bos yet (PLAN-013 STEP-04,
+      PLAN-014 STEP-03): migration 0002 adds bos.features / bos.plans and
+      bos_sync derives them.
+    next_test: migration 0002 + sync; /api/v1/features reads the rows.
+    source: bos/IMPLEMENTATION-PLAN.yaml PLAN-013 STEP-04
+    related: [FEAT-013, FEAT-014]
+  - id: IDEA-022
+    title: Spandala ↔ BOS reconciliation
+    status: proposed
+    area: registry
+    summary: >
+      The corpus-side spandala_liber_cognitecti_corpus projection is stale
+      (23 projects vs 26 in the corpus) — reconcile it or retire it in favour
+      of the BOS registry.
+    next_test: one check reports spandala and the BOS agree, or names the delta.
+    source: bos_sync.py --check output (2026-12-27)
+  - id: IDEA-023
+    title: Events timeline window
+    status: proposed
+    area: apps
+    summary: >
+      bos.events is a raw JSON list in the API; a small window groups the
+      events by day and source so "what did the agents do" is readable.
+    next_test: an Events window lists today's events grouped by source.
+    source: tools/bos_api.py /api/v1/events
+    related: [FEAT-017]
