@@ -1,0 +1,262 @@
+schema: hcc.bos.feature-ledger.v1
+version: 1
+artifact_class: source
+status: candidate
+review_status: owner-review-required
+verified: false
+non_self_authorizing: true
+canonical_writeback: false
+epistemic_class: proposal
+updated: '2026-12-27'
+description: 'The feature ledger of the Business Operating System (the BOS itself):
+  one entry per feature — what it is for, where it stands, what done looks like. Canonical
+  YAML, maintained with tools/features.py; the implementation plan for each feature
+  lives in bos/IMPLEMENTATION-PLAN.yaml. Read by bos_sync.py into schema bos (bos.features,
+  bos.plans).
+
+  '
+statuses:
+- proposed
+- planned
+- in-progress
+- implemented
+- declined
+phases:
+- P1
+- P2
+- P2.5
+- P3a
+- P3b
+- P4
+- P5
+- backlog
+features:
+- id: FEAT-001
+  title: BOS registry — schema bos, bos_sync, sources, module manifests
+  status: implemented
+  phase: P1
+  summary: 'The registry: Postgres schema bos in exocore_rag (16 tables, 3 views),
+    the idempotent migration 0001-bos.sql, tools/bos_sync.py + bos/sources.yaml over
+    six sources (corpus, business, harness, caw, sacred, ops), and the hand-authored
+    bos/modules.yaml.'
+  done_when: bos_sync.py --check reports every source fresh, and bos.modules lists
+    the estate.
+  evidence: PR
+  refs:
+  - bos/migrations/0001-bos.sql
+  - tools/bos_sync.py
+  - bos/sources.yaml
+  - bos/modules.yaml
+  thread: TH-011
+  created: '2026-12-26'
+  updated: '2026-12-27'
+- id: FEAT-002
+  title: CMS read API — /api/v1 over schema bos, bos.events, Modules tab, BOS-DS tokens
+  status: implemented
+  phase: P2
+  summary: tools/bos_api.py + the /api/v1 routes on the desk server (health, modules,
+    modules/<id>, threads, risks, decisions, ledger, events, search, freshness); bos.events
+    from every desk write; the Modules tab and the module page in the React desk;
+    tokens split into surface/src/tokens.css.
+  done_when: GET /api/v1/health returns the registry counts; the desk Modules tab
+    lists every module and opens a module page.
+  evidence: PR
+  refs:
+  - tools/bos_api.py
+  - tools/bos_db.py
+  - tools/biz_surface.py
+  - surface/src/App.jsx
+  - surface/src/tokens.css
+  thread: TH-011
+  created: '2026-12-27'
+  updated: '2026-12-27'
+- id: FEAT-003
+  title: Session-agnostic kit — desk and BOS sync run from the live checkout
+  status: implemented
+  phase: P2.5
+  summary: 'The desk and the registry sync run as user units from the live checkout
+    (never a worktree): hearthandcode-business-surface.service (5292) and hearthandcode-bos-sync.timer
+    → .service (every 15 min, schema bos); bos_sync appends sync.<source> events only
+    when a source changed.'
+  done_when: systemctl --user is-active hearthandcode-business-surface.service and
+    the timer's last run is ok.
+  evidence: PR
+  refs:
+  - surface/deploy/hearthandcode-business-surface.service
+  - bos/deploy/hearthandcode-bos-sync.service
+  - bos/deploy/hearthandcode-bos-sync.timer
+  - bos/README.md
+  thread: TH-011
+  created: '2026-12-27'
+  updated: '2026-12-27'
+- id: FEAT-004
+  title: Module manifests for the named seams — harness and caw
+  status: implemented
+  phase: P2.5
+  summary: Hand-authored bos/modules.yaml in the harness (harness/c-ir, harness/cognitecti-compile,
+    harness/defform) and in caw (caw/effect-seam, caw/cir-backend) so the registry
+    carries them as authored modules.
+  done_when: bos.modules carries the five seam modules with their manifest sha.
+  evidence: harness PR
+  refs:
+  - bos/modules.yaml
+  thread: TH-011
+  created: '2026-12-27'
+  updated: '2026-12-27'
+- id: FEAT-005
+  title: Source digest includes the module manifests
+  status: in-progress
+  phase: P2.5
+  summary: The per-source digest covered the catalogs but not bos/modules.yaml, so
+    a manifest edit left --check fresh and 'changed' false. The manifest shas are
+    folded into the digest; changed also compares the counts.
+  done_when: after merge and pull, --check is fresh and a manifest edit turns a source
+    stale.
+  evidence: PR
+  refs:
+  - tools/bos_sync.py
+  thread: TH-011
+  created: '2026-12-27'
+  updated: '2026-12-27'
+- id: FEAT-006
+  title: Agent write API — capability split, idempotency, v1 write routes
+  status: proposed
+  phase: P3a
+  summary: 'The agent-facing write side of /api/v1: X-BOS-Actor enforcement, the capability
+    split (agents propose; the owner decides), Idempotency-Key on creating POSTs,
+    v1 write routes for threads and proposals, run polling.'
+  done_when: an agent actor can create/update threads and submit proposals, and cannot
+    decide a proposal.
+  refs:
+  - design/AGENT-API.md
+  thread: TH-011
+  created: '2026-12-27'
+  updated: '2026-12-27'
+- id: FEAT-007
+  title: MCP server — tools/bos_mcp.py over /api/v1
+  status: proposed
+  phase: P3a
+  summary: 'A stdio MCP server, a thin client over the /api/v1 HTTP API: read tools
+    (state, modules, module, threads, thread, risks, events, search) and write tools
+    (thread new/update/log/close, propose) behind the capability split; the actor
+    from BOS_ACTOR.'
+  done_when: an MCP client lists the bos_* tools and can read a module and submit
+    a proposal as agent:<id>.
+  refs:
+  - design/AGENT-API.md
+  thread: TH-011
+  created: '2026-12-27'
+  updated: '2026-12-27'
+- id: FEAT-008
+  title: General project item model — items, item_edges, project templates
+  status: proposed
+  phase: P3b
+  summary: 'The generic work item: envelope (id, module_id, kind, title, status, priority,
+    owner, due, refs, tags, data) with a closed kind vocabulary (thread, task, idea,
+    feature, request, spec, research, risk, decision, note), item_edges and per-project
+    templates — any project in any domain.'
+  done_when: a project of any kind can hold items of every kind; /api/v1/items lists
+    and creates them.
+  refs:
+  - design/BOS-v1.md
+  thread: TH-011
+  created: '2026-12-27'
+  updated: '2026-12-27'
+- id: FEAT-009
+  title: Work surface — Work queue, Inbox, Project board
+  status: proposed
+  phase: P4
+  summary: 'The desk''s project-management surface: the cross-project Work queue (open
+    threads and ready items), the owner Inbox (agent proposals, requests, triage),
+    and the project board (items by kind, grouped by status).'
+  done_when: the desk has Work and Inbox tabs over /api/v1 and a project board per
+    module.
+  refs:
+  - design/BOS-v1.md
+  - surface/src/App.jsx
+  thread: TH-011
+  created: '2026-12-27'
+  updated: '2026-12-27'
+- id: FEAT-010
+  title: Cadence and thread claims — leases, stale and overdue signals
+  status: proposed
+  phase: P5
+  summary: A claim (lease) on a thread so two sessions or agents never take the same
+    line of work; stale threads (no update in N days), overdue review_on and blocked
+    items as signals.
+  done_when: claiming a thread is recorded in bos.events and visible on the thread;
+    signals name stale and overdue items.
+  refs:
+  - design/BOS-v1.md
+  thread: TH-011
+  created: '2026-12-27'
+  updated: '2026-12-27'
+- id: FEAT-011
+  title: Documentation surface — browse and search the project documentation
+  status: implemented
+  phase: P4
+  summary: 'A Docs tab over the project documentation: design docs, decisions, architecture
+    diagrams, READMEs, specs — browse by module and search, with a document view.'
+  done_when: the desk lists and searches the indexed docs and opens one document.
+  refs:
+  - design/DOCS-EMBEDDING.md
+  thread: TH-011
+  created: '2026-12-27'
+  updated: '2026-12-26'
+- id: FEAT-012
+  title: Embedding surface — LanceDB sidecar for project-management docs
+  status: implemented
+  phase: P4
+  summary: 'A LanceDB index beside the Postgres RAG layer, strictly for project management:
+    markdown sections, mermaid diagrams and structured YAML records embedded (qwen3-embedding
+    1024d via the gateway) and queried by vector + filter; an Embeddings tab shows
+    index state.'
+  done_when: bos_docs_search returns ranked chunks for a query, with module and doc_kind
+    filters, and reports index freshness.
+  refs:
+  - design/DOCS-EMBEDDING.md
+  thread: TH-011
+  created: '2026-12-27'
+  updated: '2026-12-27'
+- id: FEAT-013
+  title: Feature ledger — bos/FEATURES.yaml and tools/features.py
+  status: in-progress
+  phase: P2.5
+  summary: 'The feature ledger of the BOS: one entry per feature with status, phase,
+    summary, done_when, evidence, refs — validated by tools/features.py.'
+  done_when: tools/features.py check is ok and the ledger lists the BOS features.
+  evidence: this PR
+  refs:
+  - bos/FEATURES.yaml
+  - tools/features.py
+  - design/FEATURE-LEDGER.md
+  thread: TH-011
+  created: '2026-12-27'
+  updated: '2026-12-27'
+- id: FEAT-014
+  title: Implementation plan ledger — bos/IMPLEMENTATION-PLAN.yaml
+  status: in-progress
+  phase: P2.5
+  summary: 'The implementation plan for each feature: ordered steps with status and
+    evidence, linked to the feature id — how the feature is built as it is added to
+    the list.'
+  done_when: every in-progress or planned feature has a plan; tools/features.py check
+    is ok.
+  evidence: this PR
+  refs:
+  - bos/IMPLEMENTATION-PLAN.yaml
+  - design/FEATURE-LEDGER.md
+  thread: TH-011
+  created: '2026-12-27'
+  updated: '2026-12-27'
+- id: FEAT-015
+  title: Tree navigation for Modules and Docs — split view, tree left, pane right
+  status: implemented
+  phase: P4
+  summary: 'Modules and Docs tabs become tree navigation: namespace → module (or namespace
+    → doc kind → doc) on the left, the module page or the document chunks in a pane
+    to the right; the Embeddings tab joins the desk.'
+  created: '2026-12-27'
+  updated: '2026-12-27'
+  done_when: clicking a tree node opens the module page or the doc chunks in the right
+    pane

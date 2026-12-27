@@ -1,0 +1,285 @@
+schema: hcc.bos.implementation-plan.v1
+version: 1
+artifact_class: source
+status: candidate
+review_status: owner-review-required
+verified: false
+non_self_authorizing: true
+canonical_writeback: false
+epistemic_class: proposal
+updated: '2026-12-27'
+description: 'The implementation plan ledger: how each feature in bos/FEATURES.yaml
+  is built, step by step. One plan per feature (PLAN-001 → FEAT-001 …); each step
+  carries its own status and the evidence that closed it. Maintained with tools/features.py;
+  read by bos_sync.py into schema bos (bos.plans).
+
+  '
+plan_statuses:
+- planned
+- active
+- done
+- abandoned
+step_statuses:
+- todo
+- doing
+- done
+- blocked
+plans:
+- id: PLAN-001
+  feature: FEAT-001
+  status: done
+  steps:
+  - id: STEP-01
+    title: bos/migrations/0001-bos.sql — schema bos applied as postgres
+    status: done
+    evidence: 16 tables + 3 views; bos.events append-only trigger; re-run idempotent
+  - id: STEP-02
+    title: tools/bos_sync.py + bos/sources.yaml — derive the six sources, upsert,
+      --check
+    status: done
+    evidence: bos_sync.py --check → six fresh, exit 0; idempotent re-run
+  - id: STEP-03
+    title: bos/modules.yaml — bos/registry, bos/design, bos/desk
+    status: done
+    evidence: manifest_sha256 on the three rows
+  - id: STEP-04
+    title: first sync — 82 modules, 2 edges, 11 threads, 14 risks, 22 decisions, 33
+      ledger entries, 15,672 artifacts
+    status: done
+    evidence: PR
+- id: PLAN-002
+  feature: FEAT-002
+  status: done
+  steps:
+  - id: STEP-01
+    title: tools/bos_db.py + tools/bos_api.py — the /api/v1 read queries over schema
+      bos
+    status: done
+    evidence: 12 routes (health, modules, modules/<id>, threads, threads/<id>, risks,
+      decisions, ledger, events, search, freshness, state)
+  - id: STEP-02
+    title: tools/biz_surface.py — route /api/v1, append bos.events on every desk write,
+      allow X-BOS-Actor
+    status: done
+    evidence: POST /api/threads/TH-011/log → event 3 owner thread.logged
+  - id: STEP-03
+    title: surface — the Modules tab (filters, search) and the module page
+    status: done
+    evidence: surface/src/App.jsx Modules + ModulePage
+  - id: STEP-04
+    title: BOS-DS tokens in surface/src/tokens.css; main.jsx imports tokens then styles
+    status: done
+    evidence: PR
+- id: PLAN-003
+  feature: FEAT-003
+  status: done
+  steps:
+  - id: STEP-01
+    title: fix surface/deploy/hearthandcode-business-surface.service (python3, live
+      checkout, Type=simple)
+    status: done
+    evidence: unit active, pid from the live checkout, 5292 /api/v1/health 200
+  - id: STEP-02
+    title: bos/deploy/hearthandcode-bos-sync.service + .timer (15 min) installed and
+      enabled
+    status: done
+    evidence: systemctl --user list-timers shows the next run; oneshot exit 0
+  - id: STEP-03
+    title: bos_sync — sync.<source> event only when the digest changed
+    status: done
+    evidence: tools/bos_sync.py changed=
+  - id: STEP-04
+    title: live checkout fast-forward and switch the desk to the unit; docs (bos/README
+      Deployment)
+    status: done
+    evidence: PR
+- id: PLAN-004
+  feature: FEAT-004
+  status: done
+  steps:
+  - id: STEP-01
+    title: liber-cognitecti-harness bos/modules.yaml — c-ir, cognitecti-compile, defform
+    status: done
+    evidence: harness PR
+  - id: STEP-02
+    title: cognitecti-agentic-workflows bos/modules.yaml — effect-seam, cir-backend
+    status: done
+    evidence: caw PR
+- id: PLAN-005
+  feature: FEAT-005
+  status: active
+  steps:
+  - id: STEP-01
+    title: fold the manifest shas into the source digest; changed also compares counts
+    status: done
+    evidence: PR
+  - id: STEP-02
+    title: merge, pull the live checkout, sync, --check fresh
+    status: todo
+- id: PLAN-006
+  feature: FEAT-006
+  status: planned
+  steps:
+  - id: STEP-01
+    title: X-BOS-Actor + the capability table (agent vs owner) enforced server-side
+    status: todo
+  - id: STEP-02
+    title: v1 write routes for threads — POST /api/v1/threads, /threads/<id>/update|log|close
+    status: todo
+  - id: STEP-03
+    title: proposals — POST /api/v1/proposals (agent), POST /api/v1/proposals/<id>/decision
+      (owner only)
+    status: todo
+  - id: STEP-04
+    title: Idempotency-Key on creating POSTs
+    status: todo
+  - id: STEP-05
+    title: run polling — POST /api/v1/agents/run returns a run; GET /api/v1/runs/<id>
+    status: todo
+- id: PLAN-007
+  feature: FEAT-007
+  status: planned
+  steps:
+  - id: STEP-01
+    title: tools/bos_mcp.py — stdio JSON-RPC over 127.0.0.1:5292/api/v1 (read tools)
+    status: todo
+  - id: STEP-02
+    title: write tools — bos_thread_new/update/log/close, bos_propose — behind the
+      capability split
+    status: todo
+  - id: STEP-03
+    title: BOS_ACTOR=agent:<id> → X-BOS-Actor; docs and a client smoke test
+    status: todo
+- id: PLAN-008
+  feature: FEAT-008
+  status: planned
+  steps:
+  - id: STEP-01
+    title: design/PROJECT-MODEL.md — the item envelope, the kind vocabulary and states,
+      templates
+    status: todo
+  - id: STEP-02
+    title: bos/migrations/0002-items.sql — bos.items, bos.item_edges, bos.project_templates
+    status: todo
+  - id: STEP-03
+    title: per-project item ledger files in the repo + bos_sync import
+    status: todo
+  - id: STEP-04
+    title: /api/v1/items — list, get, create, update
+    status: todo
+- id: PLAN-009
+  feature: FEAT-009
+  status: planned
+  steps:
+  - id: STEP-01
+    title: Work tab — the cross-project queue (open threads, ready items) from /api/v1
+    status: todo
+  - id: STEP-02
+    title: Inbox tab — agent proposals, requests, triage; accept/reject in place
+    status: todo
+  - id: STEP-03
+    title: Project board — items by kind, grouped by status, on the module page
+    status: todo
+- id: PLAN-010
+  feature: FEAT-010
+  status: planned
+  steps:
+  - id: STEP-01
+    title: thread claims — a lease (claimed_by, claimed_at, ttl) recorded in bos.events
+    status: todo
+  - id: STEP-02
+    title: cadence signals — stale threads (no update in N days), overdue review_on,
+      blocked items
+    status: todo
+  - id: STEP-03
+    title: a daily digest event and a Cadence card on the Overview
+    status: todo
+- id: PLAN-011
+  feature: FEAT-011
+  status: planned
+  steps:
+  - id: STEP-01
+    title: bos/docs-sources.yaml — the doc sources (design/, docs/design/, vault/,
+      bos/*.yaml)
+    status: done
+    evidence: bos/docs-sources.yaml — 5 sources, 394 docs
+  - id: STEP-02
+    title: tools/docs_index.py — chunk markdown sections, mermaid diagrams, YAML records
+      → LanceDB
+    status: done
+    evidence: tools/docs_index.py — 394 docs → 6,016 chunks (1 mermaid, 66 record
+      chunks)
+  - id: STEP-03
+    title: /api/v1/docs (list, doc, search) in bos_api.py
+    status: done
+    evidence: 'tools/docs_api.py + bos_api dispatch: /api/v1/docs/{state,list,search,doc}'
+  - id: STEP-04
+    title: Docs tab in the desk — browse by module, search, document view
+    status: done
+    evidence: surface Docs tab — browse, filter, semantic search, doc view
+- id: PLAN-012
+  feature: FEAT-012
+  status: planned
+  steps:
+  - id: STEP-01
+    title: LanceDB table bos_docs (chunks + 1024-d vector + filters) — the spike proved
+      vector + FTS work
+    status: done
+    evidence: bos_docs table, 6,016 rows, vector 1024-d; bos_docs_state per source
+  - id: STEP-02
+    title: embedding via the gateway POST /v1/embeddings model documents/embed (qwen3-embedding:0.6b,
+      1024)
+    status: done
+    evidence: gateway /v1/embeddings documents/embed → qwen3-embedding:0.6b, 1024-d
+  - id: STEP-03
+    title: incremental index by sha256; index_state table (as_of, model, counts)
+    status: done
+    evidence: doc_sha256 skip; second run 1.5 s updated=0; --check fresh
+  - id: STEP-04
+    title: Embeddings tab — index state, per-source counts, stale docs, reindex
+    status: done
+    evidence: Embeddings tab + /api/v1/docs/check + /api/v1/docs/reindex
+- id: PLAN-013
+  feature: FEAT-013
+  status: active
+  steps:
+  - id: STEP-01
+    title: design/FEATURE-LEDGER.md — the feature ledger and plan ledger schema
+    status: done
+  - id: STEP-02
+    title: bos/FEATURES.yaml — 14 features seeded from the BOS history and the backlog
+    status: done
+  - id: STEP-03
+    title: tools/features.py — list, show, add, set, step, check
+    status: done
+  - id: STEP-04
+    title: bos_sync — import bos.features and bos.plans into schema bos (migration
+      0002)
+    status: todo
+- id: PLAN-014
+  feature: FEAT-014
+  status: active
+  steps:
+  - id: STEP-01
+    title: bos/IMPLEMENTATION-PLAN.yaml — a plan per feature, steps with status and
+      evidence
+    status: done
+  - id: STEP-02
+    title: tools/features.py check — plans reference existing features; statuses valid
+    status: done
+  - id: STEP-03
+    title: sync plans into schema bos and show them on the feature/module pages
+    status: todo
+- id: PLAN-015
+  feature: FEAT-015
+  status: planned
+  steps:
+  - id: STEP-01
+    title: Modules tab — tree (namespace → module) + ModulePage in the right pane
+    status: done
+    evidence: surface/src/App.jsx Modules tree + split CSS
+  - id: STEP-02
+    title: Docs tab — tree (namespace → doc kind → doc) + DocView chunks in the right
+      pane
+    status: done
+    evidence: surface/src/App.jsx Docs tree + DocView pane; search results in pane

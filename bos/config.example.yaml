@@ -1,0 +1,26 @@
+---
+schema: hcc.bos.config.v1
+version: 1
+# The BOS host configuration — copy to bos/config.yaml and fill in your values.
+# Environment variables override any field (BOS_ROOT, BOS_PG_HOST, BOS_PG_PORT,
+# BOS_PG_USER, BOS_PG_DB, BOS_GATEWAY, BOS_EMBED_MODEL, BOS_EMBED_DIM,
+# BOS_GATEWAY_KEY, BOS_LANCE_DIR, BOS_DESK_PORT).
+root: ~/devel/bos                 # where your source repositories live
+owner: ""                          # the name written on module manifests you author
+postgres:
+  host: 127.0.0.1
+  port: 5432
+  user: bos
+  db: bos
+gateway:                            # any OpenAI-compatible /v1/embeddings endpoint
+  url: http://127.0.0.1:7813
+  embed_model: documents/embed
+  embed_dim: 1024
+  key_file: ~/.config/bos/gateway.key
+docs:
+  lance_dir: ~/.local/share/bos/lance
+  venv: ~/.local/share/bos/venv
+desk:
+  host: 127.0.0.1
+  port: 5292
+  static_dir: surface/dist

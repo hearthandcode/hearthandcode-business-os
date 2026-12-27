@@ -1,0 +1,15 @@
+{
+  "name": "hcc-business-desk",
+  "private": true,
+  "version": "0.1.0",
+  "type": "module",
+  "description": "Hearth & Code business desk — the React surface over the business YAML state",
+  "scripts": {
+    "build": "bun build ./src/main.jsx --outdir ./dist --minify --target browser",
+    "dev": "bun build ./src/main.jsx --outdir ./dist --watch --target browser"
+  },
+  "dependencies": {
+    "react": "^19.2.0",
+    "react-dom": "^19.2.0"
+  }
+}
